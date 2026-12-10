@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: sharma-associates-ca
+    name: ca-website
     runtime: node
     plan: free
     buildCommand: npm install
@@ -10,9 +10,9 @@ services:
       - key: NODE_ENV
         value: production
       - key: FIRM_NAME
-        value: Sharma & Associates, Chartered Accountants
+        value: CA-website
       - key: OFFICE_EMAIL
-        value: office@sharmaassociates.in
+        value: office@cawebsite.in
       - key: SEND_CLIENT_ACK
         value: "true"
       - key: ADMIN_API_KEY
