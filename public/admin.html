@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partner Intake Desk — CA Website, Chartered Accountants</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-alabaster: #F8F7F4;
+      --bg-white: #FFFFFF;
+      --bg-linen: #EFECE6;
+      --ink-navy: #162A45;
+      --ink-slate: #4A5568;
+      --ink-muted: #6B7280;
+      --accent-bronze: #9A7B4F;
+      --border-hairline: rgba(22, 42, 69, 0.12);
+      --border-strong: rgba(22, 42, 69, 0.22);
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-alabaster);
+      color: var(--ink-navy);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+    header {
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 1rem 0;
+    }
+    .header-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .brand { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; color: var(--ink-navy); }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-bronze);
+    }
+    .card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.62rem 1.15rem; font-size: 0.85rem; font-weight: 600;
+      border-radius: 4px; cursor: pointer; border: 1px solid transparent; text-decoration: none;
+    }
+    .btn-primary { background: var(--ink-navy); color: #FFFFFF; border-color: var(--ink-navy); }
+    .btn-secondary { background: var(--bg-white); color: var(--ink-navy); border-color: var(--border-strong); }
+    .btn-secondary:hover { border-color: var(--accent-bronze); }
+    .input {
+      padding: 0.65rem 0.9rem; border: 1px solid var(--border-strong); border-radius: 4px;
+      background: var(--bg-white); color: var(--ink-navy); font-size: 0.9rem; width: 100%;
+    }
+    .input:focus { outline: none; border-color: var(--accent-bronze); }
+    .auth-wrap { max-width: 460px; margin: 4.5rem auto; padding: 2rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .tab-btn {
+      padding: 0.55rem 1.05rem; font-size: 0.85rem; font-weight: 600;
+      background: var(--bg-white); border: 1px solid var(--border-hairline);
+      border-radius: 4px; cursor: pointer; color: var(--ink-slate);
+    }
+    .tab-btn.is-active { background: var(--ink-navy); border-color: var(--ink-navy); color: #FFFFFF; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 0.86rem; }
+    th {
+      text-align: left; padding: 0.85rem 1rem; background: var(--bg-linen);
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-navy);
+    }
+    td { padding: 0.9rem 1rem; border-bottom: 1px solid var(--border-hairline); vertical-align: top; color: var(--ink-slate); }
+    select.status-select {
+      padding: 0.35rem 0.55rem; border: 1px solid var(--border-strong); border-radius: 4px;
+      background: var(--bg-alabaster); color: var(--ink-navy); font-size: 0.8rem; font-weight: 600;
+    }
+    .msg-error { color: #9B2C2C; font-size: 0.84rem; margin-top: 0.6rem; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-row">
+      <div>
+        <div class="brand">CA Website — Partner Intake Desk</div>
+        <div class="eyebrow">Confidential Practice Records &middot; FRN 123456W</div>
+      </div>
+      <div style="display:flex; gap:0.65rem; align-items:center;">
+        <a href="/" class="btn btn-secondary">&larr; Back to Website</a>
+        <button type="button" id="logout-btn" class="btn btn-secondary hidden">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 3.5rem;">
+    <!-- Sign-in View -->
+    <section id="auth-view" class="card auth-wrap">
+      <div class="eyebrow">Partner Authentication</div>
+      <h1 style="font-family: var(--font-serif); font-size: 1.7rem; margin: 0.35rem 0 0.6rem;">Access Submitted Inquiries</h1>
+      <p style="font-size: 0.88rem; color: var(--ink-slate); margin-bottom: 1.25rem;">
+        Enter the firm's configured <code>ADMIN_API_KEY</code> to review consultation inquiries, manage articleship applications, and export records to CSV.
+      </p>
+      <form id="auth-form">
+        <label for="admin-key-input" style="display:block; font-size:0.82rem; font-weight:600; margin-bottom:0.4rem;">Admin Access Key</label>
+        <input type="password" id="admin-key-input" class="input" placeholder="Enter ADMIN_API_KEY" required />
+        <div id="auth-error" class="msg-error"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:1rem;">Unlock Intake Desk</button>
+      </form>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="desk-view" class="hidden">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1.25rem;">
+        <div class="tabs" style="margin-bottom:0;">
+          <button type="button" class="tab-btn is-active" data-tab="inquiries">Consultation Inquiries (<span id="count-inq" class="tabular">0</span>)</button>
+          <button type="button" class="tab-btn" data-tab="applications">Articleship &amp; Careers (<span id="count-app" class="tabular">0</span>)</button>
+        </div>
+        <div style="display:flex; gap:0.6rem;">
+          <button type="button" id="refresh-btn" class="btn btn-secondary">Refresh</button>
+          <button type="button" id="export-btn" class="btn btn-primary">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <thead id="desk-thead"></thead>
+          <tbody id="desk-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      let apiKey = '';
+      let activeTab = 'inquiries';
+      let cache = { inquiries: [], applications: [] };
+
+      const authView = document.getElementById('auth-view');
+      const deskView = document.getElementById('desk-view');
+      const logoutBtn = document.getElementById('logout-btn');
+      const authError = document.getElementById('auth-error');
+
+      function esc(s) {
+        return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      async function fetchSubmissions() {
+        const res = await fetch('/api/admin/submissions', {
+          headers: { Authorization: 'Bearer ' + apiKey }
+        });
+        if (!res.ok) {
+          throw new Error(res.status === 401 ? 'Invalid Admin Access Key.' : 'Unable to load records.');
+        }
+        const data = await res.json();
+        cache.inquiries = data.inquiries || [];
+        cache.applications = data.applications || [];
+        document.getElementById('count-inq').textContent = String(cache.inquiries.length);
+        document.getElementById('count-app').textContent = String(cache.applications.length);
+        renderTable();
+      }
+
+      function renderTable() {
+        const thead = document.getElementById('desk-thead');
+        const tbody = document.getElementById('desk-tbody');
+        const rows = cache[activeTab] || [];
+
+        if (activeTab === 'inquiries') {
+          thead.innerHTML = '<tr><th>Ref &amp; Date</th><th>Client</th><th>Contact</th><th>Practice Area</th><th>Message</th><th>Status</th></tr>';
+        } else {
+          thead.innerHTML = '<tr><th>Ref &amp; Date</th><th>Applicant</th><th>Contact</th><th>Role &amp; ICAI Reg</th><th>Qualification &amp; Summary</th><th>Status</th></tr>';
+        }
+
+        if (rows.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:2.5rem; color:var(--ink-muted);">No submissions recorded yet.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = rows.map(r => {
+          const dt = new Date(r.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+          const selectHtml =
+            '<select class="status-select" data-ref="' + esc(r.refId) + '">' +
+            ['new', 'contacted', 'scheduled', 'archived']
+              .map(st => '<option value="' + st + '"' + (r.status === st ? ' selected' : '') + '>' + st.charAt(0).toUpperCase() + st.slice(1) + '</option>')
+              .join('') +
+            '</select>';
+
+          if (activeTab === 'inquiries') {
+            return '<tr>' +
+              '<td class="tabular"><strong style="color:var(--ink-navy);">' + esc(r.refId) + '</strong><div style="font-size:0.76rem; color:var(--ink-muted);">' + esc(dt) + '</div></td>' +
+              '<td><strong style="color:var(--ink-navy);">' + esc(r.name) + '</strong><div style="font-size:0.78rem;">' + esc(r.org || 'Individual') + '</div></td>' +
+              '<td class="tabular">' + esc(r.phone) + '<div style="font-size:0.78rem;">' + esc(r.email) + '</div></td>' +
+              '<td style="font-weight:600; color:var(--ink-navy);">' + esc(r.topic) + '</td>' +
+              '<td style="max-width:320px;">' + esc(r.message) + '</td>' +
+              '<td>' + selectHtml + '</td>' +
+              '</tr>';
+          }
+          return '<tr>' +
+            '<td class="tabular"><strong style="color:var(--ink-navy);">' + esc(r.refId) + '</strong><div style="font-size:0.76rem; color:var(--ink-muted);">' + esc(dt) + '</div></td>' +
+            '<td><strong style="color:var(--ink-navy);">' + esc(r.name) + '</strong></td>' +
+            '<td class="tabular">' + esc(r.phone) + '<div style="font-size:0.78rem;">' + esc(r.email) + '</div></td>' +
+            '<td><strong style="color:var(--ink-navy);">' + esc(r.role) + '</strong><div class="tabular" style="font-size:0.78rem;">' + esc(r.icai || 'No ICAI Reg') + '</div></td>' +
+            '<td style="max-width:320px;"><div style="font-weight:600; color:var(--ink-navy); margin-bottom:2px;">' + esc(r.qualification) + '</div>' + esc(r.note) + '</td>' +
+            '<td>' + selectHtml + '</td>' +
+            '</tr>';
+        }).join('');
+
+        tbody.querySelectorAll('.status-select').forEach(sel => {
+          sel.addEventListener('change', async () => {
+            await fetch('/api/admin/submissions/' + activeTab + '/' + encodeURIComponent(sel.dataset.ref), {
+              method: 'PATCH',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: 'Bearer ' + apiKey
+              },
+              body: JSON.stringify({ status: sel.value })
+            });
+          });
+        });
+      }
+
+      document.getElementById('auth-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        authError.textContent = '';
+        apiKey = document.getElementById('admin-key-input').value.trim();
+        try {
+          await fetchSubmissions();
+          authView.classList.add('hidden');
+          deskView.classList.remove('hidden');
+          logoutBtn.classList.remove('hidden');
+        } catch (err) {
+          authError.textContent = err.message;
+        }
+      });
+
+      logoutBtn.addEventListener('click', () => {
+        apiKey = '';
+        document.getElementById('admin-key-input').value = '';
+        deskView.classList.add('hidden');
+        logoutBtn.classList.add('hidden');
+        authView.classList.remove('hidden');
+      });
+
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.dataset.tab;
+          document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('is-active', b === btn));
+          renderTable();
+        });
+      });
+
+      document.getElementById('refresh-btn').addEventListener('click', () => {
+        fetchSubmissions().catch(() => {});
+      });
+
+      document.getElementById('export-btn').addEventListener('click', async () => {
+        const res = await fetch('/api/admin/submissions?format=csv&type=' + activeTab, {
+          headers: { Authorization: 'Bearer ' + apiKey }
+        });
+        if (!res.ok) return;
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = activeTab === 'inquiries' ? 'consultation-inquiries.csv' : 'articleship-applications.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
+</body>
+</html>

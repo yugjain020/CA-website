@@ -1,0 +1,25 @@
+{
+  "name": "sharma-associates-ca-website",
+  "version": "1.1.0",
+  "description": "High-traffic, ICAI-compliant website and inquiry intake backend for Sharma & Associates, Chartered Accountants (PostgreSQL + Free SMTP).",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "postinstall": "prisma skills sync || exit 0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "nodemailer": "^10.6.6",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "prisma": "^8.0.0-rc.42"
+  }
+}
