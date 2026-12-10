@@ -16,7 +16,7 @@ Production-ready, ICAI-compliant 7-page Chartered Accountant firm website connec
 Requires **Node.js 18+** (`node -v`).
 
 ```powershell
-cd sharma-associates-ca
+cd ca_website
 npm install
 Copy-Item .env.example .env
 npm start
