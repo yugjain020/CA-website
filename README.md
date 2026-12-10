@@ -1,4 +1,4 @@
-# Sharma & Associates — Chartered Accountants (100% Free-Tier Full-Stack Package)
+#  CA Website (100% Free-Tier Full-Stack Package)
 
 Production-ready, ICAI-compliant 7-page Chartered Accountant firm website connected to a Node.js + Express backend using **100% free-tier services**: **PostgreSQL** (Neon / Supabase free tier, with local JSON fallback), **Nodemailer SMTP** (Gmail App Password or Zoho Mail Free), **Cloudflare Free CDN** caching headers, spam rate-limiting, and a Partner Intake Desk (`/admin.html`).
 
